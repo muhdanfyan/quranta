@@ -1,10 +1,11 @@
 const API_BASE = 'https://equran.id/api/v2/surat';
 
-// State Management
 let allSurahs = [];
 let filteredSurahs = [];
 let currentAudio = null;
 let isPlaying = false;
+let currentQari = localStorage.getItem('selected_qari') || '05'; // Default to Mishary Rashid
+let lastPlayedSurah = null;
 
 // DOM Elements
 const surahListContainer = document.getElementById('surah-list');
@@ -12,10 +13,24 @@ const surahDetailSection = document.getElementById('surah-detail');
 const surahListSection = document.getElementById('surah-list-section');
 const detailContent = document.getElementById('detail-content');
 const searchInput = document.getElementById('surah-search');
+const qariSelect = document.getElementById('qari-select');
 const audioPlayer = document.getElementById('audio-element');
 const playerContainer = document.getElementById('player');
 const playPauseBtn = document.getElementById('play-pause');
 const playIcon = document.getElementById('play-icon');
+
+// Initialize Qari Selector
+qariSelect.value = currentQari;
+qariSelect.onchange = (e) => {
+    currentQari = e.target.value;
+    localStorage.setItem('selected_qari', currentQari);
+    
+    // If a surah detail is open, re-render to update audio links
+    const currentSurahData = localStorage.getItem('current_opened_surah');
+    if (currentSurahData && surahDetailSection.style.display === 'block') {
+        renderSurahDetail(JSON.parse(currentSurahData));
+    }
+};
 
 // Fetch all surahs
 async function fetchSurahs() {
@@ -70,6 +85,9 @@ async function openSurah(nomor) {
         const data = await response.json();
         const surah = data.data;
         
+        // Save state for re-rendering
+        localStorage.setItem('current_opened_surah', JSON.stringify(surah));
+        
         // Save last read
         localStorage.setItem('last_read_surah', JSON.stringify({
             nomor: surah.nomor,
@@ -89,7 +107,7 @@ function renderSurahDetail(surah) {
             <div class="arabic-text">${ayat.teksArab}</div>
             <div class="translation-text"><strong>${ayat.nomorAyat}.</strong> ${ayat.teksIndonesia}</div>
             <div class="verse-actions">
-                <button class="action-btn" onclick="playVerseAudio('${ayat.audio['01']}', '${surah.namaLatin}', ${ayat.nomorAyat})">
+                <button class="action-btn" onclick="playVerseAudio('${ayat.audio[currentQari]}', '${surah.namaLatin}', ${ayat.nomorAyat})">
                     Putar Audio
                 </button>
             </div>
@@ -102,7 +120,7 @@ function renderSurahDetail(surah) {
             <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">${surah.namaLatin}</h2>
             <p>${surah.arti} • ${surah.tempatTurun} • ${surah.jumlahAyat} Ayat</p>
             <div style="margin-top: 1rem;">
-                <button class="action-btn" style="background: var(--primary-color); color: var(--bg-color);" onclick="playSurahAudio('${surah.audioFull['01']}', '${surah.namaLatin}')">
+                <button class="action-btn" style="background: var(--primary-color); color: var(--bg-color);" onclick="playSurahAudio('${surah.audioFull[currentQari]}', '${surah.namaLatin}')">
                     Putar Seluruh Surah
                 </button>
             </div>
