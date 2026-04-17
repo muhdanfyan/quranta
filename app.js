@@ -14,10 +14,27 @@ const surahListSection = document.getElementById('surah-list-section');
 const detailContent = document.getElementById('detail-content');
 const searchInput = document.getElementById('surah-search');
 const qariSelect = document.getElementById('qari-select');
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
 const audioPlayer = document.getElementById('audio-element');
 const playerContainer = document.getElementById('player');
 const playPauseBtn = document.getElementById('play-pause');
 const playIcon = document.getElementById('play-icon');
+
+// Initialize Theme
+const currentTheme = localStorage.getItem('theme') || 'dark';
+if (currentTheme === 'light') {
+    document.body.classList.add('light-theme');
+    themeIcon.setAttribute('data-lucide', 'sun');
+}
+
+themeToggle.onclick = () => {
+    document.body.classList.toggle('light-theme');
+    const isLight = document.body.classList.contains('light-theme');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    themeIcon.setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+    lucide.createIcons();
+};
 
 // Initialize Qari Selector
 qariSelect.value = currentQari;

@@ -11,9 +11,12 @@
 </head>
 <body>
     <header id="header">
-        <div class="logo">
-            <h1>Quranta</h1>
+        <div class="header-left">
+            <div class="logo">
+                <h1>Quranta</h1>
+            </div>
         </div>
+        
         <div class="search-container">
             <input type="text" id="surah-search" placeholder="Cari Surah (contoh: Al-Baqarah, 2)...">
             <div class="qari-selector">
@@ -26,6 +29,12 @@
                     <option value="06">Yasser Al-Dosari</option>
                 </select>
             </div>
+        </div>
+
+        <div class="header-right">
+            <button id="theme-toggle" class="theme-toggle">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
         </div>
     </header>
 

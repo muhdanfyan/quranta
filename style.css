@@ -9,6 +9,19 @@
     --text-dim: #94a3b8;
     --accent-glow: rgba(16, 185, 129, 0.15);
     --glass-border: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.03);
+}
+
+body.light-theme {
+    --bg-color: #f8fafc;
+    --surface-color: rgba(255, 255, 255, 0.8);
+    --primary-color: #059669;
+    --secondary-color: #d97706;
+    --text-main: #0f172a;
+    --text-dim: #64748b;
+    --accent-glow: rgba(5, 150, 105, 0.1);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --card-bg: #ffffff;
 }
 
 * {
@@ -41,7 +54,9 @@ body {
 
 header {
     padding: 2rem 1rem;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -50,8 +65,39 @@ header {
 
 header.scrolled {
     padding: 1rem;
-    background: rgba(5, 10, 15, 0.9);
+    background: var(--bg-color);
     border-bottom: 1px solid var(--glass-border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
 }
 
 .logo h1 {
@@ -217,7 +263,7 @@ main {
     margin-bottom: 2rem;
     padding: 2rem;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--card-bg);
     border: 1px solid var(--glass-border);
 }
 
