@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quranta - Quran Kita</title>
+    <meta name="description" content="Baca Al-Quran dengan tampilan modern dan audio murattal berkualitas.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header id="header">
+        <div class="logo">
+            <h1>Quranta</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="surah-search" placeholder="Cari Surah (contoh: Al-Baqarah, 2)...">
+        </div>
+    </header>
+
+    <main>
+        <!-- Surah List Container -->
+        <section id="surah-list-section">
+            <div id="surah-list">
+                <!-- Loading State placeholder -->
+                <div style="text-align: center; width: 100%; grid-column: 1/-1; padding: 4rem;">
+                    <p style="color: var(--text-dim);">Memuat keberkahan...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surah Detail Container -->
+        <section id="surah-detail">
+            <div id="detail-content">
+                <!-- Detail content injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Audio Player -->
+    <div class="player-container glass" id="player">
+        <div class="player-content glass">
+            <div class="player-info">
+                <div class="player-surah-name" id="player-title">Surah Name</div>
+                <div class="player-verse-num" id="player-subtitle">Ayat 1</div>
+            </div>
+            <div class="player-controls">
+                <button class="play-toggle" id="play-pause">
+                    <i data-lucide="play" id="play-icon"></i>
+                </button>
+            </div>
+        </div>
+        <audio id="audio-element"></audio>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
